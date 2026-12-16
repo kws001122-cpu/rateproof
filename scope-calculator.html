@@ -248,8 +248,7 @@
         </label>
         <label class="field"><span>How you get paid</span>
           <select id="payout">
-            <option value="usdc" selected>USDC — 0% + $0 network</option>
-            <option value="paypal">PayPal — 3.49% + $0.49</option>
+            <option value="paypal" selected>PayPal — 3.49% + $0.49</option>
             <option value="stripe">Stripe — 2.9% + $0.30</option>
             <option value="wire">Bank wire — 0% + $15</option>
             <option value="custom">Other — enter it</option>
@@ -346,7 +345,7 @@ quote           = money to keep ÷ (1 − deduction share) × (1 + rush %)</div>
     </ul>
 
     <h3>Worked example</h3>
-    <p>Twenty hours of work, two hours of admin, two extra rounds at 1.5 hours, a 15% buffer, a 15% tax reserve, no platform fee and paid in USDC:</p>
+    <p>Twenty hours of work, two hours of admin, two extra rounds at 1.5 hours, a 15% buffer, a 15% tax reserve, no platform fee and paid by card through an invoice:</p>
     <ul>
       <li>Planned hours 25.0 → money at $60 an hour: $1,500.00</li>
       <li>Buffer 15% = 3.75 hours → $225.00, so $1,725.00 has to reach you</li>
@@ -358,7 +357,7 @@ quote           = money to keep ÷ (1 − deduction share) × (1 + rush %)</div>
     <h3>Assumptions worth checking</h3>
     <ul>
       <li>Platform fees: Upwork's freelancer service fee is 10%; Fiverr takes 20% of the seller's earnings. Both can differ by account, programme or country — edit the number if yours does.</li>
-      <li>Payout fees: PayPal 3.49% + $0.49 on a goods-and-services payment; Stripe 2.9% + $0.30 domestic; a wire around $15 at the sending bank. USDC transfers carry network fees that are usually cents, and the exchange spread when you cash out is a separate cost.</li>
+      <li>Payout fees: PayPal 3.49% + $0.49 on a goods-and-services payment; Stripe 2.9% + $0.30 domestic; a wire around $15 at the sending bank.</li>
       <li>The tax reserve is a percentage you keep aside, not tax advice. Your jurisdiction, entity and deductions decide the real number.</li>
       <li>Nothing here accounts for unpaid discovery calls, unpaid pitching or payment delays. Put a deposit and a validity date in the quote instead.</li>
     </ul>
@@ -394,14 +393,12 @@ quote           = money to keep ÷ (1 − deduction share) × (1 + rush %)</div>
 
   <section class="cta" aria-labelledby="ctaTitle">
     <h2 id="ctaTitle">You have the number. Now get it paid without an argument.</h2>
-    <p>The RateProof kits are the written half of this: the invoice page a client can actually pay, the deposit and kill-fee wording, the raise email for 30 days before a new rate, and the USDC payment text that stops the "can I pay you next month" conversation. One-time purchase, delivered as files you keep.</p>
+    <p>The RateProof kit is the written half of this: a quote builder with rush tiers and revision terms, a change-order template that prices "one small extra" before you start it, and an invoice tracker that shows what is paid, sent and overdue. One Excel workbook and a template, $19, delivered by email after an invoice.</p>
     <ul class="kits">
-      <li>Solo Kit <b>$15</b></li>
-      <li>Pro Kit <b>$39</b></li>
-      <li>Studio Kit <b>$79</b></li>
-      <li>USDC, one-time</li>
+      <li>RateProof Kit <b>$19</b></li>
+      <li>PayPal / Payoneer invoice, one-time</li>
     </ul>
-    <a class="btn" href="https://kws001122-cpu.github.io/rateproof/#packages">See the three kits →</a>
+    <a class="btn" href="https://kws001122-cpu.github.io/rateproof/#packages">See what is in the kit →</a>
     <p style="margin-top:12px;font-size:13px;color:#939cb0">Free in the RateProof studio: <a href="https://kws001122-cpu.github.io/rateproof/">the rate you must quote after fees and tax</a>.</p>
   </section>
 
@@ -417,7 +414,6 @@ quote           = money to keep ÷ (1 − deduction share) × (1 + rush %)</div>
   "use strict";
 
   var PAYOUTS = {
-    usdc:   { label: "USDC",   pct: 0,    fixed: 0 },
     paypal: { label: "PayPal", pct: 3.49, fixed: 0.49 },
     stripe: { label: "Stripe", pct: 2.9,  fixed: 0.30 },
     wire:   { label: "Bank wire", pct: 0, fixed: 15 },
@@ -547,7 +543,6 @@ quote           = money to keep ÷ (1 − deduction share) × (1 + rush %)</div>
   }
 
   function paymentLine(i) {
-    if (i.payoutKey === "usdc") { return "USDC, at the address on the invoice."; }
     if (i.payoutKey === "paypal") { return "PayPal, to the address on the invoice."; }
     if (i.payoutKey === "wire") { return "bank transfer, to the account on the invoice."; }
     if (i.payoutKey === "stripe") { return "card, through the payment link on the invoice."; }
