@@ -1,11 +1,20 @@
-# RateProof
+# RateProof — rate, scope & invoice kit
 
-A free browser studio that turns platform fees, payout fees and tax reserves into the rate you must actually charge, then writes the USDC invoice for you.
+Static sales page served at <https://kws001122-cpu.github.io/rateproof/>.
 
-Open the app: https://kws001122-cpu.github.io/rateproof/
+One finished Excel workbook for freelancers, ordered by email and paid by PayPal / Payoneer
+invoice (or a Korean tax invoice). `index.html` is the whole page; there is no build step,
+no tracking, and nothing is stored on the server.
 
-- No signup, no accounts, no data collected. Everything runs in the browser.
-- Quote mode: enter your target take-home, platform cut, payout fee and tax reserve, and get the rate to charge.
-- Invoice mode: produce a USDC invoice with the wallet address and amount ready to copy.
+What the kit contains
 
-Single file: `index.html`. No build step, no dependencies.
+- `RateProof_Rate_Scope_Invoice_v1.xlsx` — 5 sheets, 350 live formulas, no macros:
+  `Start_Here`, `Annual_Target_Rate` (back-solve hourly / day / project rates),
+  `Project_Quote_Builder` (12 task lines, rush tiers, revision policy, deposit),
+  `Invoice_Tracker` (live Paid/Sent/Overdue status, payment-method fees), `Fee_Tables`.
+- `Scope_Change_Order_Template.md` — fill-in-the-blank change order + short email version.
+- Quick-start guide.
+
+Price: $19 (one-time). Free companion calculator: `scope-calculator.html`.
+
+Order and contact: kws001122@gmail.com
