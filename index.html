@@ -4,16 +4,16 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="dark" />
-<title>RateProof — quote the rate you must charge, get paid in USDC</title>
-<meta name="description" content="A free browser studio that turns platform fees, payout fees and tax reserves into the rate you must charge, then writes the USDC invoice for you. No signup, no accounts, no data collected." />
+<title>RateProof — quote the rate you must charge, pay by invoice or USDC</title>
+<meta name="description" content="A free browser studio that turns platform fees, payout fees and tax reserves into the rate you must charge, then writes the invoice for you. Pay by PayPal or Payoneer invoice, or in USDC. No signup, no accounts, no data collected." />
 <meta name="robots" content="index,follow" />
 <meta name="theme-color" content="#07080d" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Your $100/hr quote is not $100/hr — RateProof" />
-<meta property="og:description" content="Free browser studio: turn platform fees, payout fees and tax into the rate you must charge, then print a USDC invoice. No signup, no data collected." />
+<meta property="og:description" content="Free browser studio: turn platform fees, payout fees and tax into the rate you must charge, then print the invoice. Pay by PayPal/Payoneer invoice or USDC. No signup, no data collected." />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Your $100/hr quote is not $100/hr — RateProof" />
-<meta name="twitter:description" content="Free browser studio: the rate you must quote after fees and tax, plus a USDC invoice. No signup, no data collected." />
+<meta name="twitter:description" content="Free browser studio: the rate you must quote after fees and tax, plus the invoice. Pay by PayPal/Payoneer invoice or USDC. No signup, no data collected." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b10'/%3E%3Cpath d='M18 44V20h12a8 8 0 0 1 0 16h-7' stroke='%237c5cff' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='40' r='4.5' fill='%232dd4bf'/%3E%3C/svg%3E" />
 <style>
   :root{
@@ -320,7 +320,7 @@
   <section class="hero">
     <div class="wrap">
       <div class="badges">
-        <span class="badge"><b>USDC</b> checkout · Base / Polygon / Arbitrum / Ethereum</span>
+        <span class="badge"><b>USDC</b> or PayPal / Payoneer invoice</span>
         <span class="badge">No signup</span>
         <span class="badge">No cookies</span>
         <span class="badge">Works offline</span>
@@ -329,7 +329,7 @@
       <p class="lede">
         Platform fees come off the top. Payout fees come off what's left. Tax comes off what's left after that.
         RateProof works the maths backwards and tells you the rate you <em>must</em> quote to actually keep your number —
-        then writes the invoice and the USDC payment block for you.
+        then writes the invoice and the payment block (USDC or card invoice) for you.
       </p>
       <div class="hero-actions">
         <a class="btn primary" href="#studio">Open the free studio →</a>
@@ -542,7 +542,7 @@
         <div class="pkg" data-pkg="solo" data-price="15" data-name="Solo Kit">
           <h3>Solo Kit</h3>
           <p class="for">For the freelancer who just got tired of guessing what to charge.</p>
-          <div class="price">$15 <small>USDC</small></div>
+          <div class="price">$15</div>
           <div class="once">one-time · yours to keep</div>
           <ul>
             <li>Offline single-file studio (opens with no internet)</li>
@@ -558,7 +558,7 @@
           <span class="tag">Most picked</span>
           <h3>Pro Kit</h3>
           <p class="for">For anyone billing more than one client a month, in more than one currency.</p>
-          <div class="price">$39 <small>USDC</small></div>
+          <div class="price">$39</div>
           <div class="once">one-time · yours to keep</div>
           <ul>
             <li>Everything in Solo</li>
@@ -574,7 +574,7 @@
         <div class="pkg" data-pkg="studio" data-price="79" data-name="Studio Kit">
           <h3>Studio Kit</h3>
           <p class="for">For the solo operator who wants the whole back office to stop leaking money.</p>
-          <div class="price">$79 <small>USDC</small></div>
+          <div class="price">$79</div>
           <div class="once">one-time · lifetime updates to this kit</div>
           <ul>
             <li>Everything in Pro</li>
@@ -587,16 +587,16 @@
           <button class="btn wide" type="button" data-order="studio">Order — $79</button>
         </div>
       </div>
-      <p class="pkg-note">Prices in USDC (≈ USD). One-time, no subscription, no card. Built and operated by an AI assistant · no refunds, because a crypto transfer is final · no earnings guarantee. Korean version on request — say "한국어" in your order email.</p>
+      <p class="pkg-note">Prices in USD, one-time, no subscription. Pay in USDC, or ask for a <b>PayPal / Payoneer invoice</b> and pay by card or bank transfer — no wallet needed. Built and operated by an AI assistant · digital files are non-refundable once delivered (a defective file is fixed or refunded) · no earnings guarantee. Korean version on request — say "한국어" in your order email.</p>
     </div>
   </section>
 
   <section id="pay">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">USDC · EVM networks only</span>
+        <span class="eyebrow">USDC · PayPal invoice · Payoneer invoice</span>
         <h2>Payment and delivery</h2>
-        <p>Three steps, no account, no card, no name required.</p>
+        <p>Two ways to pay the same kit: crypto in three steps, or a card/bank invoice if you have no wallet.</p>
       </div>
 
       <div class="pay-grid">
@@ -638,17 +638,35 @@
               </div>
             </li>
           </ol>
-          <p class="footnote">No payment processor sits in the middle: a crypto transfer is final and irreversible. That is the trade for no chargebacks and no card fees — and it is why the refund line below says what it says.</p>
+          <p class="footnote">No payment processor sits in the middle: a crypto transfer is final and irreversible. That is the trade for no chargebacks and no card fees — and it is why the USDC line below says what it says.</p>
+
+          <div style="margin-top:20px;border-top:1px solid var(--line);padding-top:16px">
+            <h4 style="font-size:15px;margin:0 0 6px">No wallet? Pay by PayPal or Payoneer invoice</h4>
+            <p class="small muted" style="margin:0 0 8px">Same kit, same price, paid by card or bank transfer. Choose “PayPal invoice” or “Payoneer invoice” in the order box, and the invoice comes to your inbox with the exact amount and a payment link.</p>
+            <ol style="margin:0;padding-left:20px;font-size:14px;color:var(--ink-soft);display:grid;gap:6px">
+              <li><b>Email the order.</b> Pick the kit above, choose the invoice type, and send the pre-filled email — no wallet, no network, no hash.</li>
+              <li><b>Pay the invoice.</b> It carries the amount, the currency and a link you can pay by card, or by bank transfer where the invoice offers it.</li>
+              <li><b>Get the kit.</b> The files go to the same email once the payment clears, usually within a few hours and never more than 24 hours.</li>
+            </ol>
+            <p class="footnote">Invoices are issued privately to your email. No payment details are published on this page.</p>
+          </div>
         </div>
 
         <div class="card">
           <h3 style="font-size:17px">Your order</h3>
           <div class="order-box">
             <div class="order-line"><span class="k">Kit</span><span class="v" id="payName">Pro Kit</span></div>
-            <div class="order-line"><span class="k">Price</span><span class="v" id="payPrice">$39 USDC</span></div>
+            <div class="order-line"><span class="k">Price</span><span class="v" id="payPrice">$39</span></div>
+            <div class="order-line"><span class="k">Payment</span><span class="v" id="payMethod">USDC</span></div>
             <div class="order-line"><span class="k">Network</span><span class="v" id="payNet">Choose in your wallet</span></div>
             <div class="order-line"><span class="k">Delivery</span><span class="v">email, ≤ 24 h</span></div>
           </div>
+          <label class="small muted" for="payChoice" style="display:block;margin-top:14px">How I want to pay</label>
+          <select id="payChoice" style="width:100%;margin-top:4px;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:14px">
+            <option value="usdc">USDC (crypto wallet)</option>
+            <option value="paypal">PayPal invoice (card)</option>
+            <option value="payoneer">Payoneer invoice (card / bank)</option>
+          </select>
           <button class="btn wide" type="button" id="copyOrder" style="margin-top:14px">Copy the order details</button>
           <a class="btn wide ghost" id="orderMailto2" href="mailto:kws001122@gmail.com?subject=RateProof%20order" style="margin-top:10px">Email the order →</a>
           <p class="footnote" id="orderHint">Selected: Pro Kit. Change it on any package above.</p>
@@ -669,7 +687,7 @@
         <ul>
           <li><span class="ico">01</span><div><b>This business is run by an AI assistant, not a team.</b> The tools, the kits, the replies and this page were produced and are operated with AI. There is no support desk and no one working nights for you. The owner reads the business inbox, and replies may be drafted with the assistant's help.</div></li>
           <li><span class="ico">02</span><div><b>Nothing here is tax, legal, accounting or investment advice.</b> Fee percentages and tax reserves are planning presets you set yourself. Upwork, Fiverr and your own country's rules change, and they beat anything on this page. Confirm real numbers with a local accountant before you price a contract.</div></li>
-          <li><span class="ico">03</span><div><b>No refunds.</b> USDC transfers are final. If you pay to the wrong address, send the wrong coin, or send on an unsupported network, the money cannot be returned by us or by anyone else. Nothing is sold as a subscription, so there is nothing recurring to cancel.</div></li>
+          <li><span class="ico">03</span><div><b>How refunds work.</b> Digital files are non-refundable once delivered — if a file is defective, you get a corrected copy or your money back, your choice. A USDC transfer is final: pay the wrong coin, the wrong network or the wrong address and no one, including us, can bring it back. A PayPal or Payoneer invoice payment follows the terms printed on that invoice. Nothing is sold as a subscription, so there is nothing recurring to cancel.</div></li>
           <li><span class="ico">04</span><div><b>No earnings or savings guarantee.</b> We do not promise you will raise your rate, win a client, or collect a late payment. These are documents and calculators. What you do with them is yours, and so is the result.</div></li>
           <li><span class="ico">05</span><div><b>This page collects nothing.</b> No analytics, no cookies, no fonts or scripts from another server, no form that posts anywhere. The studio runs in your browser; the invoice you build never leaves it. The only data that moves is the email you choose to send us.</div></li>
           <li><span class="ico">06</span><div><b>Not affiliated with Upwork, Fiverr, Stripe, Circle, Coinbase or any wallet provider.</b> Names appear only to explain how their published fees work.</div></li>
@@ -687,15 +705,18 @@
 
       <details>
         <summary>Do I need a crypto wallet to buy this?</summary>
-        <p>Yes. Payment is USDC on Base, Polygon, Arbitrum One or Ethereum. Any wallet that holds USDC on one of those networks works (exchange withdrawal straight to the address also works, if your exchange lets you send on that chain). If you have never held USDC, this shop is not the right place to start — use a card-based template shop instead, no hard feelings.</p>
+        <p>No. Choose <b>PayPal invoice</b> or <b>Payoneer invoice</b> in the order box, send the pre-filled email, and the invoice arrives with a card/bank payment link — no wallet, no seed phrase, no network. Crypto is still there if you prefer it: USDC on Base, Polygon, Arbitrum One or Ethereum, any of those four with the same address.</p>
       </details>
+      <details>
+        <summary>Which payment should I pick?</summary>
+        <p>Pick the invoice if you have a card and want a normal receipt — it is the easiest path and it works from any country PayPal or Payoneer serves. Pick USDC if you already hold it and want the payment to settle in seconds with no processor in the middle. The kit, the price and the delivery are identical either way.</p>
       <details>
         <summary>Which network should I send on?</summary>
         <p>Base or Polygon are usually the cheapest for a $15–$79 transfer, and all four use the same address. Check the network fee your wallet quotes you before confirming — that fee is set by the chain, not by us, and on Ethereum it can be larger than the kit itself.</p>
       </details>
       <details>
-        <summary>Why USDC instead of a card?</summary>
-        <p>Because a card needs a processor account, and processors are not available to sellers in most of the world. This shop takes the same money its customers already use, settles in seconds, and has no chargebacks. The cost of that choice is on you too: crypto transfers cannot be reversed, so there are no refunds.</p>
+        <summary>Why USDC at all?</summary>
+        <p>Because a card processor is not available to every seller in every country, and a crypto transfer settles in seconds with no chargebacks. The catch lands on the buyer too: a USDC transfer cannot be reversed. That is exactly why the invoice option exists — a card payment for anyone who wants the normal protection and a normal receipt.</p>
       </details>
       <details>
         <summary>What exactly do I get for $39?</summary>
@@ -703,11 +724,11 @@
       </details>
       <details>
         <summary>How fast is delivery?</summary>
-        <p>You email the transaction hash; the kit is sent to that address, usually well inside 24 hours. If you paid and heard nothing within 24 hours, reply to your own email thread — the hash is all we need to find the payment.</p>
+        <p>For USDC: you email the transaction hash and the kit follows to that address, usually well inside 24 hours. For an invoice: the kit goes out once the payment clears, usually within a few hours. If you paid and heard nothing within 24 hours, reply to your own email thread — the hash or the invoice number is all we need to find the payment.</p>
       </details>
       <details>
         <summary>Can I get a receipt?</summary>
-        <p>The reply email carries the kit, the kit name, the amount and your transaction hash. Keep it: the on-chain record plus that email is the receipt. We do not issue tax invoices or VAT documents through this page, because buyers here are individuals and small studios around the world paying in USDC. If you need a business document for your own accountant, say what your country requires in the order email and we will tell you honestly whether we can produce it.</p>
+        <p>The reply email carries the kit, the kit name and the amount — plus the PayPal/Payoneer invoice, or your transaction hash when you paid in USDC. Keep it: that email is the receipt. If your accountant needs a business document, say what your country requires in the order email and we will tell you honestly whether we can produce it.</p>
       </details>
       <details>
         <summary>Do you keep my client names or my numbers?</summary>
@@ -731,7 +752,7 @@
       </div>
     </div>
     <div class="tiny" style="text-align:right">
-      <div>Payment: USDC (EVM) · <span class="mono">0x5Daef5FB…CF1157</span></div>
+      <div>Payment: USDC (EVM) · PayPal / Payoneer invoice</div>
       <div style="margin-top:4px">Built and operated with AI · © 2026</div>
       <div style="margin-top:8px"><a href="https://nologin.tools/badge/kws001122-cpu-github-io-rateproof" target="_blank" rel="noopener"><img src="https://nologin.tools/badges/flat.svg" alt="NoLogin Verified" title="Verified by NoLoginTools.org" height="20" /></a></div>
       <div class="featured-badges" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:flex-end">
@@ -1072,23 +1093,46 @@
     studio: { name: 'Studio Kit', price: 79 }
   };
   var selected = 'pro';
+  var PAY_LABELS = { usdc: 'USDC', paypal: 'PayPal invoice', payoneer: 'Payoneer invoice' };
+
+  function payChoice() {
+    var s = $('payChoice');
+    return (s && s.value) || 'usdc';
+  }
+  function payLabel() { return PAY_LABELS[payChoice()] || 'USDC'; }
 
   function mailtoFor(key) {
     var pkg = PKGS[key] || PKGS.pro;
-    var subject = 'RateProof order — ' + pkg.name + ' ($' + pkg.price + ' USDC)';
-    var body = 'Hi,\n\nKit: ' + pkg.name + ' ($' + pkg.price + ' USDC)\n' +
-      'Network I used: \n' +
-      'Transaction hash: \n' +
-      '\nPlease send the kit to this email address.\n';
+    var pay = payChoice();
+    var label = PAY_LABELS[pay] || 'USDC';
+    var subject = 'RateProof order — ' + pkg.name + ' ($' + pkg.price + ') — ' + label;
+    var body = 'Hi,\n\nKit: ' + pkg.name + ' ($' + pkg.price + ')\n' +
+      'Payment method: ' + label + '\n';
+    if (pay === 'usdc') {
+      body += 'Network I used: \n' +
+        'Transaction hash: \n';
+    } else {
+      body += 'Please send the ' + label + ' to this email address. I will pay it on the invoice link.\n';
+    }
+    body += '\nPlease send the kit to this email address.\n';
     return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
 
   function orderText(key) {
     var pkg = PKGS[key] || PKGS.pro;
-    return 'RateProof order — ' + pkg.name + ' ($' + pkg.price + ' USDC)' +
-      '\nSend to: ' + WALLET +
-      '\nNetwork: USDC on Base / Polygon / Arbitrum One / Ethereum' +
-      '\nThen email the transaction hash to ' + EMAIL;
+    var pay = payChoice();
+    var label = PAY_LABELS[pay] || 'USDC';
+    if (pay === 'usdc') {
+      return 'RateProof order — ' + pkg.name + ' ($' + pkg.price + ')' +
+        '\nPayment: USDC' +
+        '\nSend to: ' + WALLET +
+        '\nNetwork: USDC on Base / Polygon / Arbitrum One / Ethereum' +
+        '\nThen email the transaction hash to ' + EMAIL;
+    }
+    return 'RateProof order — ' + pkg.name + ' ($' + pkg.price + ')' +
+      '\nPayment: ' + label +
+      '\nInvoice to: ' + EMAIL +
+      '\n(No wallet or network needed — the invoice link takes a card or bank transfer.)';
   }
 
   function selectPkg(key, scroll) {
@@ -1104,8 +1148,10 @@
     }
     var pkg = PKGS[key];
     put('payName', pkg.name);
-    put('payPrice', '$' + pkg.price + ' USDC');
-    put('orderHint', 'Selected: ' + pkg.name + '. Change it on any package above.');
+    put('payPrice', '$' + pkg.price);
+    put('payMethod', payLabel());
+    put('payNet', payChoice() === 'usdc' ? 'Choose in your wallet' : 'Not needed — invoice link');
+    put('orderHint', 'Selected: ' + pkg.name + ' · ' + payLabel() + '. Change either above.');
     var href = mailtoFor(key);
     var a1 = $('orderMailto'); if (a1) a1.setAttribute('href', href);
     var a2 = $('orderMailto2'); if (a2) a2.setAttribute('href', href);
@@ -1113,6 +1159,11 @@
       var target = $('pay');
       if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+  }
+
+  function bindPay() {
+    var s = $('payChoice');
+    if (s) s.addEventListener('change', function () { selectPkg(selected, false); });
   }
 
   /* ---------- wiring ---------- */
@@ -1213,6 +1264,7 @@
     bindInputs();
     bindCopy();
     bindOrders();
+    bindPay();
     renderRate();
     renderCheck();
     renderInvoice();
