@@ -1,0 +1,13 @@
+# robots.txt — OpsCraft / RateProof free tools
+# Host: https://kws001122-cpu.github.io  (GitHub Pages project sites)
+#
+# Keep this file byte-identical to the copy in each repository root so the two
+# project paths describe the same crawl rules. See business/micro-tools/README.md
+# for the one limitation of robots.txt on a project path.
+
+User-agent: *
+Allow: /
+
+# Sitemaps (one per project path)
+Sitemap: https://kws001122-cpu.github.io/opscraft-toolkit/sitemap.xml
+Sitemap: https://kws001122-cpu.github.io/rateproof/sitemap.xml

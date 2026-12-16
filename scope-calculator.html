@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>Freelance Quote &amp; Scope-Creep Buffer Calculator — Free</title>
+<meta name="description" content="Turn hours, revisions, rush surcharge and platform fees into a client-ready quote, with a buffer that absorbs the extra rounds nobody budgeted for. Free, no signup, nothing stored." />
+<meta name="robots" content="index,follow" />
+<meta name="author" content="RateProof" />
+<link rel="canonical" href="https://kws001122-cpu.github.io/rateproof/scope-calculator.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="RateProof" />
+<meta property="og:title" content="Freelance Quote &amp; Scope-Creep Buffer Calculator" />
+<meta property="og:description" content="The quote that survives two extra revision rounds: hours, buffer, rush and platform fees in one number, plus text you can send the client. Free, nothing stored." />
+<meta property="og:url" content="https://kws001122-cpu.github.io/rateproof/scope-calculator.html" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Freelance Quote &amp; Scope-Creep Buffer Calculator" />
+<meta name="twitter:description" content="Quote the number that still pays your hourly rate after platform fees, payout fees, tax and two surprise revision rounds." />
+<meta name="theme-color" content="#07080d" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b10'/%3E%3Cpath d='M18 44V20h12a8 8 0 0 1 0 16h-7' stroke='%237c5cff' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='40' r='4.5' fill='%232dd4bf'/%3E%3C/svg%3E" />
+<style>
+  :root{
+    --bg:#07080d;
+    --panel:#0f1118;
+    --panel-2:#141824;
+    --line:rgba(255,255,255,.09);
+    --line-strong:rgba(255,255,255,.16);
+    --txt:#e9edf5;
+    --muted:#939cb0;
+    --dim:#6b7488;
+    --accent:#7c5cff;
+    --accent-2:#a190ff;
+    --mint:#2dd4bf;
+    --good:#34d399;
+    --warn:#fbbf24;
+    --bad:#f87171;
+    --radius:16px;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 600px at 12% -8%, rgba(124,92,255,.18), transparent 60%),
+      radial-gradient(900px 500px at 92% 4%, rgba(45,212,191,.10), transparent 62%),
+      var(--bg);
+    color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--mint);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+  header.site{position:sticky;top:0;z-index:30;background:rgba(7,8,13,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  header.site .wrap{display:flex;align-items:center;gap:16px;height:62px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--txt)}
+  .brand:hover{text-decoration:none}
+  .brand svg{display:block;flex:none}
+  nav.top{margin-left:auto;display:flex;gap:20px;font-size:14px}
+  nav.top a{color:var(--muted)}
+  nav.top a:hover{color:var(--txt);text-decoration:none}
+  @media (max-width:760px){nav.top{display:none}}
+
+  .hero{padding:44px 0 6px}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:600;margin:0 0 10px}
+  h1{font-size:clamp(27px,4.6vw,40px);line-height:1.15;letter-spacing:-.025em;margin:0 0 12px;max-width:24ch}
+  h1 em{font-style:normal;color:var(--accent-2)}
+  .lede{color:var(--muted);font-size:17px;max-width:64ch;margin:0}
+  .stamp{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none;font-size:12.5px;color:var(--dim)}
+  .stamp li{border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:rgba(255,255,255,.02)}
+
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin:26px 0 8px;align-items:start}
+  @media (max-width:960px){.layout{grid-template-columns:1fr}}
+
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0)),var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .card h2{font-size:18px;margin:0 0 4px;letter-spacing:-.01em}
+  .card .sub{font-size:13px;color:var(--dim);margin:0 0 14px}
+  .legend{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);font-weight:600;margin:20px 0 10px}
+
+  .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:12px}
+  .field{display:block;min-width:0}
+  .field span{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px}
+  input,select{width:100%;padding:10px 11px;border-radius:10px;border:1px solid var(--line-strong);background:var(--panel-2);color:var(--txt);font:inherit;font-size:15px}
+  input[type=number]{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  select{appearance:none;-webkit-appearance:none;padding-right:30px;
+    background-image:linear-gradient(45deg,transparent 50%,#7d8799 50%),linear-gradient(135deg,#7d8799 50%,transparent 50%);
+    background-position:calc(100% - 16px) 19px,calc(100% - 11px) 19px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+  input:focus,select:focus,button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus{outline:2px solid var(--mint);outline-offset:2px}
+  .hint{font-size:12.5px;color:var(--dim);margin:10px 0 0}
+  .only-custom{display:none}
+  body.custom-fee .only-custom{display:block}
+
+  .paysel{margin-top:12px}
+
+  .results{position:sticky;top:78px}
+  @media (max-width:960px){.results{position:static}}
+  .hero-num{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px}
+  .hero-num .label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .hero-num .value{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:clamp(28px,6vw,36px);font-weight:700;letter-spacing:-.03em;color:var(--mint);margin:2px 0 2px}
+  .hero-num .note{font-size:12.5px;color:var(--dim)}
+  .hero-num.secondary .value{font-size:24px;color:var(--txt)}
+  .trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}
+  .mini{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:12px 13px}
+  .mini .label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+  .mini .value{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:16px;font-weight:600;margin-top:2px;overflow-wrap:anywhere}
+  .mini .note{font-size:11.5px;color:var(--dim);margin-top:2px}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:8px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);font-weight:600}
+  td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.total td{border-bottom:none;font-weight:700;padding-top:11px}
+  tr.total td.n{color:var(--mint)}
+  .how{display:block;font-size:11.5px;color:var(--dim);margin-top:1px}
+  .best{color:var(--mint);font-weight:700}
+  caption{caption-side:bottom;text-align:left;font-size:12px;color:var(--dim);padding-top:9px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:14px;font-weight:600;padding:11px 18px;border-radius:11px;border:1px solid transparent;background:var(--accent);color:#fff;cursor:pointer}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.ghost{background:transparent;border-color:var(--line-strong);color:var(--txt)}
+  .btn.ghost:hover{background:rgba(255,255,255,.05)}
+  .row-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+  #copyState{font-size:12.5px;color:var(--mint)}
+  pre.quote{background:#0b0d14;border:1px solid var(--line);border-radius:12px;padding:16px;font-family:var(--mono);font-size:12.5px;color:#cbd3e4;white-space:pre-wrap;word-break:break-word;margin:10px 0 0;max-height:340px;overflow:auto}
+
+  section.prose{margin:36px 0 0}
+  section.prose h2{font-size:22px;letter-spacing:-.015em;margin:0 0 10px}
+  section.prose h3{font-size:16px;margin:18px 0 6px}
+  section.prose p{color:#bfc7d8;margin:0 0 10px;max-width:76ch}
+  section.prose ul,section.prose ol{color:#bfc7d8;margin:0 0 12px;padding-left:20px}
+  section.prose li{margin:4px 0}
+  code{background:#101320;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-family:var(--mono);font-size:12.5px;color:#b9c4ff;word-break:break-word}
+  .formula{background:#0b0d14;border:1px solid var(--line);border-radius:12px;padding:15px 17px;font-family:var(--mono);font-size:12.5px;color:#c2c9dd;overflow-x:auto;white-space:pre;margin:10px 0 6px}
+  details.faq{border-top:1px solid var(--line);padding:14px 0}
+  details.faq summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";color:var(--dim)}
+  details.faq[open] summary::after{content:"–"}
+  details.faq p{margin:9px 0 0;color:#b9c1d3;font-size:14px;max-width:76ch}
+
+  .cta{margin:40px 0 0;border:1px solid rgba(124,92,255,.35);border-radius:18px;padding:26px;background:linear-gradient(140deg,rgba(124,92,255,.16),rgba(45,212,191,.06)),var(--panel)}
+  .cta h2{margin:0 0 8px;font-size:22px;letter-spacing:-.015em}
+  .cta p{color:#cfd4e6;margin:0 0 14px;max-width:72ch}
+  .kits{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px;padding:0;list-style:none;font-size:13px}
+  .kits li{border:1px solid var(--line-strong);border-radius:9px;padding:7px 11px;background:rgba(7,8,13,.55);color:#dbe0ef}
+  .kits b{font-family:var(--mono);color:var(--mint)}
+  footer.site{margin:44px 0 26px;border-top:1px solid var(--line);padding-top:18px;font-size:12.5px;color:var(--dim)}
+  footer.site p{margin:0 0 6px}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebApplication",
+      "name":"Freelance Project Quote & Scope-Creep Buffer Calculator",
+      "url":"https://kws001122-cpu.github.io/rateproof/scope-calculator.html",
+      "applicationCategory":"BusinessApplication",
+      "operatingSystem":"Any (runs in the browser)",
+      "browserRequirements":"Requires JavaScript",
+      "description":"Builds a freelance project quote from hours, target hourly rate, revision rounds, rush surcharge, platform and payout fees and a tax reserve, then shows how many extra hours the scope-creep buffer absorbs and writes a client-ready quote you can copy.",
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+      "publisher":{"@type":"Organization","name":"RateProof","email":"kws001122@gmail.com"},
+      "isAccessibleForFree":true
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"How much should I add for scope creep?","acceptedAnswer":{"@type":"Answer","text":"A working range is 10% to 20% of planned hours, priced at your own rate. On a 25-hour project a 15% buffer is 3.75 hours, enough to absorb two extra revision rounds of an hour and a half each. The buffer is not padding for its own sake: it is the number of hours you can work before the effective hourly rate of the project drops below what you agreed."}},
+        {"@type":"Question","name":"Should I quote hourly or a fixed price?","acceptedAnswer":{"@type":"Answer","text":"Fixed price with a written scope and a stated price per extra revision round. A fixed quote stops the client budgeting against your clock, and the buffer plus the per-round price make the quote survive the changes that always come. If scope is genuinely unknown, quote hourly with a ceiling or phase the work."}},
+        {"@type":"Question","name":"How do Upwork and Fiverr fees change the quote I need?","acceptedAnswer":{"@type":"Answer","text":"Platform fees are taken out of what the client pays, so you must gross the price up. To keep the same take-home you divide by one minus the fee: at Fiverr's 20% you quote 25% more than the same project priced directly, at Upwork's 10% about 11% more, before payment and tax deductions are counted."}},
+        {"@type":"Question","name":"What should I charge for an extra revision round?","acceptedAnswer":{"@type":"Answer","text":"The hours the round really takes multiplied by your target rate, grossed up for platform, payout and tax deductions, so the round does not quietly become unpaid work. The calculator prints that number, and the client text states it up front."}},
+        {"@type":"Question","name":"Does the client see my fees and tax reserve?","acceptedAnswer":{"@type":"Answer","text":"No. The client-facing text carries the deliverables, the included revisions, the price per extra round, the total and the payment terms. The fee and tax lines are for your eyes only, which is why the copy button gives you the client version, not the internal breakdown."}},
+        {"@type":"Question","name":"Why is the take-home per hour lower than the rate I typed?","acceptedAnswer":{"@type":"Answer","text":"Because the quote is built to leave your rate after deductions: platform fee, payout fee and the tax reserve all come out of the client's payment before the money reaches you, and the admin hours and included revision rounds are hours you work too. The calculator shows the real per-hour result of the whole project, not just the billable hours."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="https://kws001122-cpu.github.io/rateproof/" aria-label="RateProof home">
+      <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0a0b10" stroke="rgba(255,255,255,.16)"/><path d="M18 44V20h12a8 8 0 0 1 0 16h-7" stroke="#7c5cff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="44" cy="40" r="4.5" fill="#2dd4bf"/></svg>
+      RateProof
+    </a>
+    <nav class="top" aria-label="Site">
+      <a href="https://kws001122-cpu.github.io/rateproof/">Studio</a>
+      <a href="https://kws001122-cpu.github.io/rateproof/#packages">Kits</a>
+      <a href="https://kws001122-cpu.github.io/opscraft-toolkit/">OpsCraft tools</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="eyebrow">Free calculator · no signup · nothing stored</p>
+    <h1>Freelance quote calculator: <em>the quote that survives two extra rounds</em></h1>
+    <p class="lede">Hours, revisions, rush and platform fees, priced into one number the client can accept — and a buffer that tells you exactly how many surprise hours you can absorb before the project stops paying your rate.</p>
+    <ul class="stamp">
+      <li>Fees: Upwork 10% · Fiverr 20% · PayPal 3.49% + 49¢</li>
+      <li>Runs in your browser</li>
+      <li>Client-ready text, one click to copy</li>
+    </ul>
+  </div>
+
+  <div class="layout">
+    <form class="card" id="form" autocomplete="off" aria-labelledby="inputTitle">
+      <h2 id="inputTitle">The project</h2>
+      <p class="sub">Defaults are a typical small fixed-scope job — change them and the quote follows.</p>
+
+      <div class="fields">
+        <label class="field"><span>Estimated hours of work</span><input id="hours" type="number" inputmode="decimal" min="0" step="0.5" value="20" /></label>
+        <label class="field"><span>Your rate per hour (USD)</span><input id="rate" type="number" inputmode="decimal" min="0" step="1" value="60" /></label>
+        <label class="field"><span>Admin / project management hours</span><input id="admin" type="number" inputmode="decimal" min="0" step="0.5" value="2" /></label>
+      </div>
+
+      <p class="legend">Revisions</p>
+      <div class="fields">
+        <label class="field"><span>Extra rounds expected</span><input id="rounds" type="number" inputmode="numeric" min="0" step="1" value="2" /></label>
+        <label class="field"><span>Hours per round</span><input id="hpr" type="number" inputmode="decimal" min="0" step="0.5" value="1.5" /></label>
+        <label class="field"><span>Scope-creep buffer (%)</span><input id="buffer" type="number" inputmode="decimal" min="0" step="1" value="15" /></label>
+      </div>
+
+      <p class="legend">Risk and costs</p>
+      <div class="fields">
+        <label class="field"><span>Rush surcharge (%)</span><input id="rush" type="number" inputmode="decimal" min="0" step="1" value="0" /></label>
+        <label class="field"><span>Fixed costs (licences, assets)</span><input id="fixed" type="number" inputmode="decimal" min="0" step="0.01" value="0" /></label>
+        <label class="field"><span>Tax reserve (%)</span><input id="tax" type="number" inputmode="decimal" min="0" step="1" value="15" /></label>
+      </div>
+
+      <p class="legend">Where the money comes from</p>
+      <div class="fields">
+        <label class="field"><span>Platform</span>
+          <select id="platform">
+            <option value="0" selected>Direct client — 0%</option>
+            <option value="10">Upwork — 10%</option>
+            <option value="20">Fiverr — 20%</option>
+            <option value="30">Agency / marketplace — 30%</option>
+            <option value="custom">Other — enter it</option>
+          </select>
+        </label>
+        <label class="field"><span>How you get paid</span>
+          <select id="payout">
+            <option value="usdc" selected>USDC — 0% + $0 network</option>
+            <option value="paypal">PayPal — 3.49% + $0.49</option>
+            <option value="stripe">Stripe — 2.9% + $0.30</option>
+            <option value="wire">Bank wire — 0% + $15</option>
+            <option value="custom">Other — enter it</option>
+          </select>
+        </label>
+        <label class="field"><span>Deposit (%)</span><input id="deposit" type="number" inputmode="decimal" min="0" max="100" step="5" value="50" /></label>
+      </div>
+      <div class="fields only-custom" style="margin-top:12px">
+        <label class="field"><span>Platform fee (%)</span><input id="platformPct" type="number" inputmode="decimal" min="0" step="0.1" value="0" /></label>
+        <label class="field"><span>Payout fee (%)</span><input id="payoutPct" type="number" inputmode="decimal" min="0" step="0.01" value="0" /></label>
+        <label class="field"><span>Payout fixed (USD)</span><input id="payoutFixed" type="number" inputmode="decimal" min="0" step="0.01" value="0" /></label>
+      </div>
+
+      <p class="legend">For the client text</p>
+      <div class="fields">
+        <label class="field"><span>Project name</span><input id="projectName" type="text" value="Website redesign" maxlength="80" /></label>
+        <label class="field"><span>Client name</span><input id="clientName" type="text" value="Client" maxlength="80" /></label>
+      </div>
+    </form>
+
+    <section class="card results" aria-labelledby="resultTitle">
+      <h2 id="resultTitle">Send this number</h2>
+      <p class="sub">Built so your rate survives the fees, the tax set-aside and the extra rounds.</p>
+
+      <div aria-live="polite">
+        <div class="hero-num">
+          <div class="label">Quote to the client</div>
+          <div class="value" id="quoteOut">—</div>
+          <div class="note" id="quoteNote">—</div>
+        </div>
+        <div class="hero-num secondary">
+          <div class="label">You keep after platform, payout and tax</div>
+          <div class="value" id="keepOut">—</div>
+          <div class="note" id="keepNote">—</div>
+        </div>
+        <div class="trio">
+          <div class="mini">
+            <div class="label">Deposit</div>
+            <div class="value" id="depositOut">—</div>
+            <div class="note" id="depositNote">to start</div>
+          </div>
+          <div class="mini">
+            <div class="label">Buffer hours</div>
+            <div class="value" id="bufferOut">—</div>
+            <div class="note" id="bufferNote">before your rate drops</div>
+          </div>
+          <div class="mini">
+            <div class="label">Extra round price</div>
+            <div class="value" id="roundOut">—</div>
+            <div class="note">beyond the included rounds</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="legend">Where the price goes</p>
+      <table>
+        <caption>What the client pays for, and what each part is protecting.</caption>
+        <tbody id="breakBody"><tr><td>—</td><td class="n">—</td></tr></tbody>
+      </table>
+
+      <p class="legend">The same take-home through each platform</p>
+      <table>
+        <caption>Quote needed so you keep the same money after that platform's fee. US direct-payment fees; confirm the current rate on your account.</caption>
+        <thead><tr><th scope="col">Platform</th><th scope="col" class="n">Quote</th><th scope="col" class="n">vs direct</th></tr></thead>
+        <tbody id="platformBody"><tr><td colspan="3">—</td></tr></tbody>
+      </table>
+
+      <p class="legend">What the buffer buys you</p>
+      <ul id="bufferList" style="margin:0;padding-left:18px;color:#bfc7d8;font-size:13.5px"></ul>
+
+      <div class="row-actions">
+        <button type="button" class="btn" id="copyQuote">Copy client quote</button>
+        <span id="copyState" role="status" aria-live="polite"></span>
+      </div>
+      <pre class="quote" id="quoteText" aria-label="Client quote text">—</pre>
+    </section>
+  </div>
+
+  <section class="prose" aria-labelledby="mathTitle">
+    <h2 id="mathTitle">How the price is built</h2>
+    <p>The quote is not your hours times your rate. Platform, payout and tax are taken out of what the client pays, so the price has to be grossed up before it can leave you your number.</p>
+    <div class="formula">planned hours   = estimate + admin + (extra rounds × hours per round)
+buffer hours    = planned hours × buffer %
+money to keep   = (planned hours + buffer hours) × rate + fixed costs
+deduction share = platform % + payout % + tax reserve %          (and payout fixed fee)
+quote           = money to keep ÷ (1 − deduction share) × (1 + rush %)</div>
+    <p>Everything after that is arithmetic on the same two numbers. The buffer is priced at your own rate, so it is money for hours you may never work — and the moment you do work them, it stops being profit and becomes the reason the project still pays.</p>
+
+    <h3>What the buffer really buys you</h3>
+    <ul>
+      <li><strong>Buffer hours</strong> — the extra hours you can work before the project's effective rate falls below the rate you set. Two surprise rounds of 1.5 hours each need 3 hours of buffer; a 15% buffer on 25 planned hours gives 3.75.</li>
+      <li><strong>Extra round price</strong> — the number to put in writing so round three is paid, not absorbed. It is the round's hours at your rate, grossed up for fees.</li>
+      <li><strong>Fixed costs</strong> — licences, stock photos, fonts. They sit in the price before the gross-up, so the client pays them and the fee is charged on them too.</li>
+    </ul>
+
+    <h3>Worked example</h3>
+    <p>Twenty hours of work, two hours of admin, two extra rounds at 1.5 hours, a 15% buffer, a 15% tax reserve, no platform fee and paid in USDC:</p>
+    <ul>
+      <li>Planned hours 25.0 → money at $60 an hour: $1,500.00</li>
+      <li>Buffer 15% = 3.75 hours → $225.00, so $1,725.00 has to reach you</li>
+      <li>Deductions 15% → quote $1,725.00 ÷ 0.85 = <strong>$2,029.41</strong></li>
+      <li>You keep $1,725.00 across 25 hours worked = $69.00 an hour, and you can work up to 28.75 hours before that falls under $60.</li>
+      <li>Through Fiverr at 20%, the same take-home needs a $2,653.85 quote.</li>
+    </ul>
+
+    <h3>Assumptions worth checking</h3>
+    <ul>
+      <li>Platform fees: Upwork's freelancer service fee is 10%; Fiverr takes 20% of the seller's earnings. Both can differ by account, programme or country — edit the number if yours does.</li>
+      <li>Payout fees: PayPal 3.49% + $0.49 on a goods-and-services payment; Stripe 2.9% + $0.30 domestic; a wire around $15 at the sending bank. USDC transfers carry network fees that are usually cents, and the exchange spread when you cash out is a separate cost.</li>
+      <li>The tax reserve is a percentage you keep aside, not tax advice. Your jurisdiction, entity and deductions decide the real number.</li>
+      <li>Nothing here accounts for unpaid discovery calls, unpaid pitching or payment delays. Put a deposit and a validity date in the quote instead.</li>
+    </ul>
+  </section>
+
+  <section class="prose" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Questions freelancers ask</h2>
+    <details class="faq" open>
+      <summary>How much should I add for scope creep?</summary>
+      <p>A working range is 10% to 20% of planned hours, priced at your own rate. On a 25-hour project a 15% buffer is 3.75 hours — enough for two extra rounds of 1.5 hours. The point is not padding: it is the number of hours you can work before the project's effective hourly rate drops below what you agreed to work for.</p>
+    </details>
+    <details class="faq">
+      <summary>Should I quote hourly or a fixed price?</summary>
+      <p>Fixed price with a written scope and a stated price per extra revision round. A fixed quote stops the client budgeting against your clock, and the buffer plus the per-round price make it survive the changes that always come. If the scope is genuinely unknown, quote hourly with a ceiling, or split the work into phases.</p>
+    </details>
+    <details class="faq">
+      <summary>How do Upwork and Fiverr fees change the quote I need?</summary>
+      <p>Platform fees come out of what the client pays, so you gross the price up: divide by one minus the fee. To keep the same take-home, a Fiverr project at 20% needs a quote about 25% higher than the same project priced directly, and Upwork at 10% about 11% higher, before payout fees and tax are counted.</p>
+    </details>
+    <details class="faq">
+      <summary>What should I charge for an extra revision round?</summary>
+      <p>The hours the round really takes, times your rate, grossed up for platform, payout and tax deductions — so the round does not quietly become unpaid work. The calculator prints that number, and the client text states it before the work starts.</p>
+    </details>
+    <details class="faq">
+      <summary>Does the client see my fees and tax reserve?</summary>
+      <p>No. The copy button gives you the client version: deliverables, included revisions, the price per extra round, the total and the payment terms. Platform fees, payout fees and the tax reserve stay on your side of the screen.</p>
+    </details>
+    <details class="faq">
+      <summary>Why is the take-home per hour lower than the rate I typed?</summary>
+      <p>Because the quote leaves your rate after deductions, and because admin hours and included revision rounds are hours you work too. The number under "you keep" is the whole project's money divided by the whole project's hours, which is the only per-hour figure that survives contact with the month.</p>
+    </details>
+  </section>
+
+  <section class="cta" aria-labelledby="ctaTitle">
+    <h2 id="ctaTitle">You have the number. Now get it paid without an argument.</h2>
+    <p>The RateProof kits are the written half of this: the invoice page a client can actually pay, the deposit and kill-fee wording, the raise email for 30 days before a new rate, and the USDC payment text that stops the "can I pay you next month" conversation. One-time purchase, delivered as files you keep.</p>
+    <ul class="kits">
+      <li>Solo Kit <b>$15</b></li>
+      <li>Pro Kit <b>$39</b></li>
+      <li>Studio Kit <b>$79</b></li>
+      <li>USDC, one-time</li>
+    </ul>
+    <a class="btn" href="https://kws001122-cpu.github.io/rateproof/#packages">See the three kits →</a>
+    <p style="margin-top:12px;font-size:13px;color:#939cb0">Free in the RateProof studio: <a href="https://kws001122-cpu.github.io/rateproof/">the rate you must quote after fees and tax</a>.</p>
+  </section>
+
+  <footer class="site">
+    <p><strong>RateProof</strong> · quotes and invoices for people who get paid for their hours. Questions: <a href="mailto:kws001122@gmail.com">kws001122@gmail.com</a></p>
+    <p>No cookies, no analytics, no account. Nothing you type is stored or sent — the maths runs in your browser. Estimates only; confirm platform and provider fees on your own account.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var PAYOUTS = {
+    usdc:   { label: "USDC",   pct: 0,    fixed: 0 },
+    paypal: { label: "PayPal", pct: 3.49, fixed: 0.49 },
+    stripe: { label: "Stripe", pct: 2.9,  fixed: 0.30 },
+    wire:   { label: "Bank wire", pct: 0, fixed: 15 },
+    custom: { label: "Custom", pct: 0,    fixed: 0 }
+  };
+
+  var PLATFORMS = [
+    { key: "direct", label: "Direct client", pct: 0 },
+    { key: "upwork", label: "Upwork", pct: 10 },
+    { key: "fiverr", label: "Fiverr", pct: 20 },
+    { key: "agency", label: "Agency / marketplace", pct: 30 }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+  function val(id) { return $(id).value; }
+
+  function money(n) {
+    var neg = n < 0;
+    var s = Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "-$" : "$") + s;
+  }
+  function hours(n) { return n.toFixed(2).replace(/\.?0+$/, "") + " h"; }
+  function pct(n) { return n.toFixed(n % 1 ? 2 : 0) + "%"; }
+
+  function readInputs() {
+    var platformKey = val("platform");
+    var platformPct;
+    if (platformKey === "custom") { platformPct = Math.max(0, num("platformPct")); }
+    else { platformPct = parseFloat(platformKey) || 0; }
+
+    var payoutKey = val("payout");
+    var payoutPct, payoutFixed;
+    if (payoutKey === "custom") {
+      payoutPct = Math.max(0, num("payoutPct"));
+      payoutFixed = Math.max(0, num("payoutFixed"));
+    } else {
+      payoutPct = PAYOUTS[payoutKey].pct;
+      payoutFixed = PAYOUTS[payoutKey].fixed;
+    }
+
+    return {
+      hours: Math.max(0, num("hours")),
+      rate: Math.max(0, num("rate")),
+      admin: Math.max(0, num("admin")),
+      rounds: Math.max(0, Math.round(num("rounds"))),
+      hpr: Math.max(0, num("hpr")),
+      bufferPct: Math.max(0, num("buffer")),
+      rushPct: Math.max(0, num("rush")),
+      fixed: Math.max(0, num("fixed")),
+      taxPct: Math.max(0, num("tax")),
+      platformKey: platformKey,
+      platformPct: platformPct,
+      payoutKey: payoutKey,
+      payoutPct: payoutPct,
+      payoutFixed: payoutFixed,
+      depositPct: Math.min(100, Math.max(0, num("deposit"))),
+      projectName: val("projectName").trim(),
+      clientName: val("clientName").trim()
+    };
+  }
+
+  // Pure model. deduction share can approach 1, so it is clamped and reported.
+  function model(i, platformPctOverride) {
+    var platformPct = (typeof platformPctOverride === "number") ? platformPctOverride : i.platformPct;
+    var plannedHours = i.hours + i.admin + i.rounds * i.hpr;
+    var bufferHours = plannedHours * i.bufferPct / 100;
+    var billableHours = plannedHours + bufferHours;
+
+    var timeCost = billableHours * i.rate;
+    var keepTarget = timeCost + i.fixed;                 // money that must reach your account
+
+    var deductionPct = platformPct + i.payoutPct + i.taxPct;
+    var share = Math.min(0.95, deductionPct / 100);      // never divide by zero
+    var quote = keepTarget / (1 - share) * (1 + i.rushPct / 100);
+
+    var platformFee = quote * platformPct / 100;
+    var payoutFee = quote * i.payoutPct / 100 + i.payoutFixed;
+    var taxReserve = quote * i.taxPct / 100;
+    var kept = quote - platformFee - payoutFee - taxReserve;   // after fees and tax set-aside
+
+    var rushMoney = quote - quote / (1 + i.rushPct / 100);
+    var keepPerHour = plannedHours > 0 ? kept / plannedHours : 0;
+    var clientHourly = plannedHours > 0 ? quote / plannedHours : 0;
+
+    // Hours you can actually work before the project stops paying your rate.
+    var hoursAtRate = i.rate > 0 ? Math.max(0, kept - i.fixed) / i.rate : 0;   // money that pays your hours only
+    var absorbHours = Math.max(0, hoursAtRate - plannedHours);
+    var absorbRounds = i.hpr > 0 ? absorbHours / i.hpr : 0;
+    var roundPrice = i.hpr * i.rate / (1 - share);        // client price of one more round
+
+    return {
+      plannedHours: plannedHours, bufferHours: bufferHours, billableHours: billableHours,
+      timeCost: timeCost, keepTarget: keepTarget, deductionPct: deductionPct, share: share,
+      quote: quote, platformFee: platformFee, payoutFee: payoutFee, taxReserve: taxReserve,
+      kept: kept, rushMoney: rushMoney, keepPerHour: keepPerHour, clientHourly: clientHourly,
+      hoursAtRate: hoursAtRate, absorbHours: absorbHours, absorbRounds: absorbRounds,
+      roundPrice: roundPrice, platformPct: platformPct
+    };
+  }
+
+  function clientText(i, m) {
+    var date = new Date();
+    var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    var today = date.getDate() + " " + months[date.getMonth()] + " " + date.getFullYear();
+    var includedRounds = i.rounds > 0 ? i.rounds : 0;
+    var lines = [];
+    lines.push("PROJECT QUOTE — " + (i.projectName || "Project"));
+    lines.push("For: " + (i.clientName || "Client") + "   ·   " + today);
+    lines.push("");
+    lines.push("SCOPE");
+    lines.push("- " + (i.projectName || "The project") + ", delivered to the brief we agree in writing before work starts.");
+    lines.push("- Included revisions: " + includedRounds + " round" + (includedRounds === 1 ? "" : "s") + " of changes within the agreed scope.");
+    lines.push("- Further revision rounds: " + money(m.roundPrice) + " per round.");
+    if (i.rushPct > 0) { lines.push("- Rush delivery: " + pct(i.rushPct) + " surcharge, included in the total below."); }
+    lines.push("");
+    lines.push("PRICE");
+    lines.push("Total: " + money(m.quote) + " USD, fixed for the scope above.");
+    lines.push("Deposit to begin: " + money(m.quote * i.depositPct / 100) + " USD (" + pct(i.depositPct) + ")");
+    lines.push("Balance: " + money(m.quote * (100 - i.depositPct) / 100) + " USD, due on delivery.");
+    lines.push("");
+    lines.push("TERMS");
+    lines.push("- Payment: " + paymentLine(i));
+    lines.push("- This quote is valid for 14 days from the date above.");
+    lines.push("- Work outside the agreed scope is quoted before it starts, at the revision rate above.");
+    return lines.join("\n");
+  }
+
+  function paymentLine(i) {
+    if (i.payoutKey === "usdc") { return "USDC, at the address on the invoice."; }
+    if (i.payoutKey === "paypal") { return "PayPal, to the address on the invoice."; }
+    if (i.payoutKey === "wire") { return "bank transfer, to the account on the invoice."; }
+    if (i.payoutKey === "stripe") { return "card, through the payment link on the invoice."; }
+    return "as agreed in writing on the invoice.";
+  }
+
+  var state = {};
+
+  function render() {
+    var i = readInputs();
+    document.body.classList.toggle("custom-fee", i.platformKey === "custom" || i.payoutKey === "custom");
+
+    var m = model(i);
+
+    $("quoteOut").textContent = money(m.quote);
+    $("quoteNote").textContent = hours(m.plannedHours) + " planned + " + hours(m.bufferHours) + " buffer · " +
+      money(m.clientHourly) + " an hour to the client";
+
+    $("keepOut").textContent = money(m.kept);
+    var bits = [];
+    if (i.platformPct > 0) { bits.push(pct(i.platformPct) + " platform"); }
+    if (i.payoutPct > 0 || i.payoutFixed > 0) {
+      bits.push(pct(i.payoutPct) + " payout" + (i.payoutFixed > 0 ? " + " + money(i.payoutFixed) : ""));
+    }
+    if (i.taxPct > 0) { bits.push(pct(i.taxPct) + " tax reserve"); }
+    $("keepNote").textContent = "= " + money(m.keepPerHour) + " per planned hour" +
+      (bits.length ? " after " + bits.join(" + ") : " with no fees and no tax set-aside");
+
+    $("depositOut").textContent = money(m.quote * i.depositPct / 100);
+    $("depositNote").textContent = pct(i.depositPct) + " to start";
+
+    $("bufferOut").textContent = hours(m.bufferHours);
+    $("bufferNote").textContent = m.absorbRounds >= 1
+      ? "≈ " + m.absorbRounds.toFixed(1) + " extra rounds of " + hours(i.hpr)
+      : "less than one extra round";
+
+    $("roundOut").textContent = money(m.roundPrice);
+
+    // breakdown
+    var body = $("breakBody");
+    body.textContent = "";
+    var lines = [
+      { k: "Your time — " + hours(m.plannedHours) + " × " + money(i.rate), v: m.plannedHours * i.rate, how: "work, admin and the " + i.rounds + " expected round" + (i.rounds === 1 ? "" : "s") },
+      { k: "Scope buffer — " + hours(m.bufferHours) + " × " + money(i.rate), v: m.bufferHours * i.rate, how: i.bufferPct + "% of planned hours, priced at your rate" }
+    ];
+    if (i.fixed > 0) { lines.push({ k: "Fixed costs", v: i.fixed, how: "licences, assets, subcontractors" }); }
+    lines.push({ k: "Gross-up for deductions — " + pct(m.deductionPct), v: m.quote / (1 + i.rushPct / 100) - m.keepTarget, how: "what has to be added so the fees and tax come out of the client's payment" });
+    if (m.rushMoney > 0) { lines.push({ k: "Rush surcharge — " + pct(i.rushPct), v: m.rushMoney, how: "on top of the standard quote" }); }
+
+    lines.forEach(function (r) {
+      var tr = document.createElement("tr");
+      var t1 = document.createElement("td");
+      t1.textContent = r.k;
+      var s = document.createElement("span");
+      s.className = "how";
+      s.textContent = r.how;
+      t1.appendChild(s);
+      var t2 = document.createElement("td");
+      t2.className = "n";
+      t2.textContent = money(r.v);
+      tr.appendChild(t1); tr.appendChild(t2);
+      body.appendChild(tr);
+    });
+    var total = document.createElement("tr");
+    total.className = "total";
+    var td1 = document.createElement("td"); td1.textContent = "Quote to the client";
+    var td2 = document.createElement("td"); td2.className = "n"; td2.textContent = money(m.quote);
+    total.appendChild(td1); total.appendChild(td2);
+    body.appendChild(total);
+
+    // platform comparison
+    var pbody = $("platformBody");
+    pbody.textContent = "";
+    var directQuote = null;
+    PLATFORMS.forEach(function (p) {
+      var pm = model(i, p.pct);
+      if (p.key === "direct") { directQuote = pm.quote; }
+      var tr = document.createElement("tr");
+      var c1 = document.createElement("td"); c1.textContent = p.label + " (" + p.pct + "%)";
+      var c2 = document.createElement("td"); c2.className = "n"; c2.textContent = money(pm.quote);
+      var c3 = document.createElement("td"); c3.className = "n";
+      c3.textContent = directQuote && p.pct === 0 ? "—" : "+" + money(pm.quote - (directQuote || 0));
+      if (p.pct === i.platformPct) { c2.className = "n best"; }
+      tr.appendChild(c1); tr.appendChild(c2); tr.appendChild(c3);
+      pbody.appendChild(tr);
+    });
+
+    // buffer bullets
+    var ul = $("bufferList");
+    ul.textContent = "";
+    var bullets = [
+      "At your planned " + hours(m.plannedHours) + " you keep " + money(m.keepPerHour) + " an hour — the buffer's " + hours(m.bufferHours) + " is already inside that.",
+      "You can work up to " + hours(m.hoursAtRate) + " on this quote before your take-home per hour falls below " + money(i.rate) + ". That is " + hours(m.absorbHours) + " more than planned.",
+      m.absorbRounds >= 1
+        ? "Absorbed: about " + m.absorbRounds.toFixed(1) + " extra rounds of " + hours(i.hpr) + ". Round " + (Math.floor(m.absorbRounds) + 1) + " is the first one to charge at " + money(m.roundPrice) + "."
+        : "The buffer covers less than one more round — charge " + money(m.roundPrice) + " for the next one, or raise the buffer before you send the quote.",
+      "Every hour past " + hours(m.hoursAtRate) + " costs you " + money(i.rate) + " of your own rate, which is why the extra-round price is written down."
+    ];
+    bullets.forEach(function (b) {
+      var li = document.createElement("li");
+      li.textContent = b;
+      ul.appendChild(li);
+    });
+
+    var text = clientText(i, m);
+    $("quoteText").textContent = text;
+    state.text = text;
+    state.model = m;
+    state.inputs = i;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy") ? resolve() : reject(new Error("copy failed")); }
+      catch (e) { reject(e); }
+      finally { document.body.removeChild(ta); }
+    });
+  }
+
+  $("copyQuote").addEventListener("click", function () {
+    copyText(state.text || "").then(function () {
+      $("copyState").textContent = "Copied — paste it into your proposal.";
+      setTimeout(function () { $("copyState").textContent = ""; }, 2800);
+    }).catch(function () {
+      $("copyState").textContent = "Could not copy — select the text above instead.";
+    });
+  });
+
+  document.getElementById("form").addEventListener("input", render);
+  document.getElementById("form").addEventListener("change", render);
+  document.getElementById("form").addEventListener("submit", function (e) { e.preventDefault(); });
+
+  render();
+})();
+</script>
+</body>
+</html>
